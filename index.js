@@ -9,13 +9,22 @@ const app = express();
 const upload = multer({ storage: multer.memoryStorage() });
 
 app.use(express.json());
-app.use(cors());
+app.use(cors({
+  origin: ['https://your-frontend-name.vercel.app', 'http://localhost:3000'],
+  methods: ['GET', 'POST'],
+  credentials: true
+}));
 
 // Initialize Gemini AI
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
 
 /** * ROUTE 1: AI Generation
  */
+
+app.get('/', (req, res) => {
+  res.send('Leave App Backend is Running');
+});
+
 app.post('/generate-draft', async (req, res) => {
   try {
     const { details } = req.body;
