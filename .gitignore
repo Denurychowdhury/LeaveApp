@@ -1,0 +1,16 @@
+.vercel
+# Dependencies
+node_modules/
+
+# Local environment variables
+.env
+*.env.local
+
+# Build outputs
+dist/
+build/
+.next/
+
+# Logs
+npm-debug.log*
+yarn-error.log*
